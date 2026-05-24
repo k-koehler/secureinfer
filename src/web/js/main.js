@@ -73,22 +73,22 @@ function hideError() {
 
 // Speed game
 const MODEL_SPEEDS = {
-  'Qwen 3 27B (NVFP4)': 120,
-  'Qwen 3 35BA3B (NVFP4)': 80,
-  'Gemma 4 31B (NVFP4)': 110,
-  'Gemma 4 31B Heretic (NVFP4)': 110,
+  'Qwen 3.6 27B (NVFP4)': 63,
+  'Qwen 3.6 35B-A3B (NVFP4)': 120,
+  'Gemma 4 31B (NVFP4)': 60,
+  'Gemma 4 31B Heretic (NVFP4)': 60,
 };
 
 const CLOUD_SPEEDS = {
-  'Qwen 3 27B (NVFP4)': 55,
-  'Qwen 3 35BA3B (NVFP4)': 35,
+  'Qwen 3.6 27B (NVFP4)': 50,
+  'Qwen 3.6 35B-A3B (NVFP4)': 50,
   'Gemma 4 31B (NVFP4)': 50,
   'Gemma 4 31B Heretic (NVFP4)': 50,
 };
 
 const SAMPLE_RESPONSES = {
-  'Qwen 3 27B (NVFP4)': 'The concept of recursive function composition is fundamental to functional programming. When we compose functions, we create new functions by chaining existing ones together. The key insight is that the output of one function becomes the input of the next. This pattern allows us to build complex transformations from simple, well-tested building blocks. In practice, this means we can write code that is both more readable and more maintainable, because each individual function has a single, clear responsibility. The mathematical foundation comes from category theory, where function composition satisfies the associative property and has an identity element.',
-  'Qwen 3 35BA3B (NVFP4)': 'Machine learning models have transformed how we approach complex prediction tasks. The key breakthrough has been the ability to learn hierarchical representations directly from data, rather than relying on hand-crafted features. Modern architectures like transformers have pushed this even further by using attention mechanisms to capture long-range dependencies. What makes this particularly powerful is that these models can be fine-tuned for specific tasks with relatively little data, making them practical for real-world applications across domains from healthcare to finance to creative writing.',
+  'Qwen 3.6 27B (NVFP4)': 'The concept of recursive function composition is fundamental to functional programming. When we compose functions, we create new functions by chaining existing ones together. The key insight is that the output of one function becomes the input of the next. This pattern allows us to build complex transformations from simple, well-tested building blocks. In practice, this means we can write code that is both more readable and more maintainable, because each individual function has a single, clear responsibility. The mathematical foundation comes from category theory, where function composition satisfies the associative property and has an identity element.',
+  'Qwen 3.6 35B-A3B (NVFP4)': 'Machine learning models have transformed how we approach complex prediction tasks. The key breakthrough has been the ability to learn hierarchical representations directly from data, rather than relying on hand-crafted features. Modern architectures like transformers have pushed this even further by using attention mechanisms to capture long-range dependencies. What makes this particularly powerful is that these models can be fine-tuned for specific tasks with relatively little data, making them practical for real-world applications across domains from healthcare to finance to creative writing.',
   'Gemma 4 31B (NVFP4)': 'The evolution of programming languages reflects our growing understanding of how to abstract away complexity. From assembly language to modern high-level languages, each step has allowed developers to express intent more clearly while the compiler or interpreter handles the details. This trend continues with domain-specific languages, AI-assisted coding, and declarative programming paradigms. The goal remains the same: reduce the gap between what we want the computer to do and what we have to tell it to do. As languages evolve, they carry forward the best ideas from their predecessors while eliminating painful patterns.',
   'Gemma 4 31B Heretic (NVFP4)': 'Distributed systems introduce a fundamental challenge: how do you coordinate multiple independent components that communicate over an unreliable network? The answer depends on your priorities. Strong consistency gives you correctness at the cost of availability. Eventual consistency gives you availability but requires careful handling of conflicts. Modern systems often use hybrid approaches, choosing the right consistency model for each piece of data. Tools like distributed hashes, consensus algorithms, and CRDTs provide building blocks, but the real art is in designing systems that degrade gracefully under failure conditions.',
 };
