@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureInfer - Local AI, Canadian Built</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="page">
+<nav>
+  <div class="logo">Secure<span>Infer</span></div>
+  <div class="nav-links">
+    <a href="#specs">Specs</a>
+    <a href="#why">Why Local</a>
+    <a href="#models">Models</a>
+    <a href="#setup">Setup</a>
+    <a href="#waitlist" class="btn-buy-nav">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-ovp">Built in Canada</div>
+    <h1>AI that lives in <em>your</em> house.</h1>
+    <p class="hero-sub">A complete local LLM inference system, pre-configured and ready to run. Your conversations stay yours. No cloud. No limits. No compromises.</p>
+    <div class="hero-price">
+      <span class="price-amt">$2,999</span>
+      <span class="price-cur">CAD, shipped anywhere in Canada</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#waitlist" class="btn-p">Join Waitlist</a>
+      <a href="#specs" class="btn-s">See What is Inside</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="box-visual">
+      <div class="box-top">SecureInfer Box - 2025</div>
+      <div class="box-icon">A</div>
+      <div class="box-bottom">
+        <div class="box-speed">100+</div>
+        <div class="box-unit">tokens / second</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- Specs -->
+<section id="specs">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="specs">
+    <div class="spec"><div class="spec-lbl">Graphics</div><div class="spec-val">2x RTX 5060 Ti</div><div class="spec-det">Factory overclocked</div></div>
+    <div class="spec"><div class="spec-lbl">Processor</div><div class="spec-val">AMD AM5</div><div class="spec-det">Latest gen Ryzen</div></div>
+    <div class="spec"><div class="spec-lbl">Memory</div><div class="spec-val">16GB DDR5</div><div class="spec-det">High-speed RAM</div></div>
+    <div class="spec"><div class="spec-lbl">Storage</div><div class="spec-val">NVMe SSD</div><div class="spec-det">Instant model loading</div></div>
+    <div class="spec"><div class="spec-lbl">Throughput</div><div class="spec-val">100+ tok/s</div><div class="spec-det">NVFP4 quantization</div></div>
+    <div class="spec"><div class="spec-lbl">Delivery</div><div class="spec-val">Canada-wide</div><div class="spec-det">Free shipping</div></div>
+  </div>
+</section>
+
+<div class="pullquote-wrap">
+  <blockquote class="pullquote">"The best AI is the one <span>you control</span> - running on hardware you own, in a room you lock."</blockquote>
+</div>
+
+<!-- Why Local -->
+<section id="why">
+  <div class="why-header">
+    <div>
+      <div class="sec-label">The Case for Local</div>
+      <h2>Why bother<br>going local?</h2>
+    </div>
+    <div class="sec-desc" style="margin-bottom:0">Cloud AI is convenient. Until it is not. Here is what changes when you own the hardware that runs your models.</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">01</div><h3>Nothing Leaves Your Box</h3><p>Your prompts, your responses, your data - none of it touches a server you do not own. True privacy, not a policy document.</p></div>
+    <div class="why-card"><div class="why-num">02</div><h3>Unlimited Tokens</h3><p>No rate limits. No usage caps. No surprise invoices. Run as many tokens as the hardware can handle, every hour of every day.</p></div>
+    <div class="why-card"><div class="why-num">03</div><h3>No One Decides For You</h3><p>Run uncensored models. No corporate guardrails. What you can ask is up to you, not a terms of service written by a committee.</p></div>
+    <div class="why-card"><div class="why-num">04</div><h3>Faster Than You Think</h3><p>100+ tokens per second, zero network latency. Local inference on dual 5060 Ti beats most cloud APIs for models this size.</p></div>
+  </div>
+</section>
+
+<!-- Compare Game Teaser -->
+<div id="compare-teaser" class="compare-section">
+  <div class="sec-label">Try It</div>
+  <h2>Local models vs cloud SOTA.<br>Can you tell the difference?</h2>
+  <p class="sec-desc">We fed the same prompt to a top cloud model and a local model running on our box. Guess which is which.</p>
+  <div id="compare-container"></div>
+</div>
+
+<!-- Speed Game -->
+<section id="speed" class="speed-section">
+  <div class="sec-label">Performance</div>
+  <h2>See it in action.</h2>
+  <p class="sec-desc">Select a model and watch it generate tokens at the actual speed our box delivers.</p>
+  <div class="speed-wrap">
+    <div class="speed-controls">
+      <select class="speed-select" id="speed-model-select">
+        <option value="Qwen 3 27B (NVFP4)">Qwen 3 27B (NVFP4)</option>
+        <option value="Qwen 3 35BA3B (NVFP4)">Qwen 3 35BA3B (NVFP4)</option>
+        <option value="Gemma 4 31B (NVFP4)">Gemma 4 31B (NVFP4)</option>
+        <option value="Gemma 4 31B Heretic (NVFP4)">Gemma 4 31B Heretic (NVFP4)</option>
+      </select>
+      <div class="speed-stats">
+        <div class="speed-stat">
+          <div class="speed-stat-label">Your Box</div>
+          <div class="speed-stat-value" id="speed-local-val">120 <span class="unit">tok/s</span></div>
+        </div>
+        <div class="speed-stat">
+          <div class="speed-stat-label">Cloud Equivalent</div>
+          <div class="speed-stat-value" id="speed-cloud-val">55 <span class="unit">tok/s</span></div>
+        </div>
+        <div class="speed-stat">
+          <div class="speed-stat-label">Faster Than Cloud</div>
+          <div class="speed-stat-value" id="speed-ratio-val">118% <span class="unit">faster</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="speed-display">
+      <div class="speed-display-header">
+        <span class="speed-display-label">Live Generation</span>
+        <span class="speed-display-counter" id="speed-counter">0 tok/s</span>
+      </div>
+      <div class="speed-text" id="speed-text-output"></div>
+      <div class="speed-bar-wrap">
+        <div class="speed-bar-label"><span>Your Box</span><span>Local</span></div>
+        <div class="speed-bar"><div class="speed-bar-fill" id="speed-bar-local"></div></div>
+      </div>
+      <div class="speed-bar-wrap" style="margin-top:0.8rem">
+        <div class="speed-bar-label"><span>Cloud API</span><span>Cloud</span></div>
+        <div class="speed-bar"><div class="speed-bar-fill cloud" id="speed-bar-cloud"></div></div>
+      </div>
+      <div class="speed-comparison">
+        <p><strong>Zero latency.</strong> No network round-trips. No queue waiting. The GPU is in your room, generating tokens the moment you hit enter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Models -->
+<section id="models">
+  <div class="models-wrap">
+    <div>
+      <div class="sec-label">Included Models</div>
+      <h2>Ships with state-of-the-art.</h2>
+      <p class="sec-desc">Four powerful models, all quantized to NVFP4 for maximum speed. New models get added automatically as they are vetted and verified.</p>
+    </div>
+    <div>
+      <div class="models-list">
+        <div class="model-item"><span class="model-name">Qwen 3 27B</span><div class="model-meta"><span class="model-param">27B params</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Qwen 3 35BA3B</span><div class="model-meta"><span class="model-param">35B activated, MoE</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Gemma 4 31B</span><div class="model-meta"><span class="model-param">31B params</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Gemma 4 31B Heretic</span><div class="model-meta"><span class="model-param">uncensored</span><span class="model-badge">NVFP4</span></div></div>
+      </div>
+      <div class="model-note" style="margin-top:1.5rem"><p><strong>Auto-updating.</strong> As new models are released, vetted, and verified, they become available on your box automatically. No manual updates needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Setup -->
+<section id="setup">
+  <div class="sec-label">Getting Started</div>
+  <h2>Five minutes to first token.</h2>
+  <p class="sec-desc">No Linux experience needed. No manual configuration. Just power, plug, play.</p>
+  <div class="setup-wrap">
+    <div class="setup-step"><div class="step-num">I</div><div class="step-content"><h4>Power On</h4><p>Connect power and ethernet. Press the button. The system bootstraps itself in under a minute.</p></div></div>
+    <div class="setup-step"><div class="step-num">II</div><div class="step-content"><h4>Chat Interface</h4><p>Open <code>chat.local</code> for the full Open WebUI experience. Chat, manage models, configure tools - all from your browser.</p></div></div>
+    <div class="setup-step"><div class="step-num">III</div><div class="step-content"><h4>API Access</h4><p>Hit <code>api.local</code> for an OpenAI-compatible endpoint. Drop it into any app that supports the OpenAI API.</p></div></div>
+    <div class="setup-step"><div class="step-num">IV</div><div class="step-content"><h4>Custom Domain</h4><p>Optional: set up Cloudflare tunnels for <code>chat.yourdomain.com</code> - access your AI from anywhere.</p></div></div>
+  </div>
+</section>
+
+<!-- Waitlist Banner -->
+<div class="banner" id="waitlist">
+  <h2>Ready to take control?</h2>
+  <p>One box. One price. Everything included. Ships anywhere in Canada.</p>
+  <div class="banner-price"><span class="price-amt">$2,999</span> <span class="price-cur">CAD</span></div>
+  <form class="waitlist-form" id="waitlist-form">
+    <input type="text" id="wl-name" name="name" placeholder="Your name" required autocomplete="name">
+    <input type="email" id="wl-email" name="email" placeholder="Email address" required autocomplete="email">
+    <input type="tel" id="wl-phone" name="phone" placeholder="Phone (optional)" autocomplete="tel">
+    <div class="waitlist-error" id="waitlist-error"></div>
+    <button type="submit" class="btn-p">Join Waitlist</button>
+  </form>
+  <div class="waitlist-success" id="waitlist-success">
+    <h3>You are on the list.</h3>
+    <p>We will reach out when orders open up.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-l">2025 SecureInfer - Built in Canada</div>
+  <div class="footer-r">
+    <a href="#">Privacy</a>
+    <a href="#">FAQ</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+</div>
+
+<script src="js/compare.js"></script>
+<script>
+  window.compareGame = new CompareGame('compare-container', { isTeaser: true });
+  window.compareGame.init();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

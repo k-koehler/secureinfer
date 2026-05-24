@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureInfer — Local AI, Canadian Built</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+  body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(247,243,236,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--dark);letter-spacing:-0.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:2.5rem;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--dark)}
+  .btn-buy-nav{background:var(--accent);color:#fff;padding:0.55rem 1.5rem;font-size:0.85rem;font-weight:600;text-decoration:none;transition:all .2s}
+  .btn-buy-nav:hover{background:#a3350e}
+  .page{position:relative;z-index:1}
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:10rem 4rem 4rem;max-width:1300px;margin:0 auto}
+  .hero-left{max-width:600px}
+  .hero-ovp{display:inline-block;font-size:0.75rem;color:var(--accent);margin-bottom:2rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--accent);padding:0.4rem 1rem}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,7vw,6rem);font-weight:900;line-height:0.98;margin-bottom:2rem;color:var(--dark);letter-spacing:-2px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero-sub{font-size:1.15rem;color:var(--muted);max-width:460px;margin-bottom:2.5rem;line-height:1.7;font-weight:300}
+  .hero-price{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:2rem}
+  .price-amt{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--dark);letter-spacing:-1px}
+  .price-cur{font-size:1rem;color:var(--muted);font-weight:500}
+  .hero-cta{display:flex;gap:1rem;align-items:center}
+  .btn-p{background:var(--accent);color:#fff;padding:1rem 2.5rem;font-size:0.95rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .2s}
+  .btn-p:hover{background:#a3350e;transform:translateY(-1px)}
+  .btn-s{color:var(--text);padding:1rem 2.5rem;border:1.5px solid var(--border);font-size:0.95rem;font-weight:500;text-decoration:none;transition:all .2s}
+  .btn-s:hover{border-color:var(--dark)}
+  .hero-right{display:flex;align-items:center;justify-content:center}
+  .box-visual{width:100%;max-width:420px;aspect-ratio:4/5;background:var(--white);border:1px solid var(--border);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .box-visual::before{content:'';position:absolute;top:-12px;right:-12px;width:100%;height:100%;border:1px solid var(--border);z-index:-1}
+  .box-top{font-family:'Playfair Display',serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .box-icon{font-size:5rem;text-align:center;opacity:0.15}
+  .box-bottom{text-align:right}
+  .box-bottom .box-speed{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--dark);line-height:1}
+  .box-bottom .box-unit{font-size:0.85rem;color:var(--muted)}
+  section{padding:6rem 4rem;max-width:1300px;margin:0 auto;position:relative;z-index:1}
+  .sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+  .sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:3.5rem;line-height:1.7;font-weight:300}
+  .specs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:2px solid var(--dark);border-left:2px solid var(--dark)}
+  .spec{padding:2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .spec-lbl{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.8rem;font-weight:600}
+  .spec-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--dark);margin-bottom:0.3rem}
+  .spec-det{font-size:0.8rem;color:var(--muted)}
+  .pullquote-wrap{padding:5rem 4rem;max-width:1300px;margin:0 auto;position:relative;z-index:1}
+  .pullquote{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;font-style:italic;color:var(--dark);line-height:1.35;border-top:3px solid var(--dark);padding-top:3rem}
+  .pullquote span{color:var(--accent);font-weight:700;font-style:normal}
+  .why-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--border)}
+  .why-card{padding:3rem;background:var(--white);border-right:1px solid var(--border)}
+  .why-card:nth-child(even){border-right:none}
+  .why-card:nth-child(n+3){border-top:1px solid var(--border)}
+  .why-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--accent);opacity:0.2;margin-bottom:1.5rem;line-height:1}
+  .why-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dark);margin-bottom:0.8rem}
+  .why-card p{font-size:0.95rem;color:var(--muted);line-height:1.7}
+  .models-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+  .models-list{display:flex;flex-direction:column}
+  .model-item{display:flex;justify-content:space-between;align-items:center;padding:1.8rem 0;border-bottom:1px solid var(--border)}
+  .model-item:first-child{border-top:1px solid var(--border)}
+  .model-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--dark)}
+  .model-meta{display:flex;align-items:center;gap:1rem}
+  .model-param{color:var(--muted);font-size:0.85rem}
+  .model-badge{background:var(--dark);color:#fff;font-size:0.65rem;font-weight:700;padding:0.3rem 0.8rem;letter-spacing:0.5px}
+  .model-note{padding:2rem;background:var(--accent-light);border-left:3px solid var(--accent)}
+  .model-note p{font-size:0.95rem;color:var(--text);line-height:1.7}
+  .model-note strong{color:var(--accent)}
+  .setup-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--dark)}
+  .setup-step{padding:2.5rem;border-right:1px solid var(--border);position:relative}
+  .setup-step:last-child{border-right:none}
+  .step-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--accent);opacity:0.15;line-height:1;margin-bottom:1.5rem}
+  .step-content h4{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);margin-bottom:0.8rem}
+  .step-content p{color:var(--muted);font-size:0.9rem;line-height:1.7}
+  .step-content code{background:var(--accent-light);padding:0.2rem 0.6rem;font-size:0.85rem;color:var(--accent);font-weight:600;font-family:'Inter',sans-serif}
+  .banner{background:var(--dark);color:#fff;padding:7rem 4rem;text-align:center;position:relative;z-index:1;overflow:hidden}
+  .banner::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;opacity:0.3}
+  .banner>*{position:relative;z-index:1}
+  .banner h2{color:#fff;margin-bottom:1rem;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-1.5px}
+  .banner p{color:rgba(255,255,255,0.5);margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto;font-size:1.05rem}
+  .banner .price-amt{color:#fff}
+  .banner .price-cur{color:rgba(255,255,255,0.4)}
+  .banner .btn-p{background:#fff;color:var(--dark);margin-top:1rem}
+  .banner .btn-p:hover{background:var(--cream)}
+  .banner-price{display:flex;align-items:baseline;gap:0.5rem;justify-content:center;margin-bottom:0.5rem}
+  footer{background:var(--dark);padding:3rem 4rem;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+  .footer-l{font-size:0.8rem;color:rgba(255,255,255,0.35)}
+  .footer-r{display:flex;gap:2rem}
+  .footer-r a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.85rem;transition:color .2s}
+  .footer-r a:hover{color:#fff}
+  .divider{height:1px;background:var(--border);margin:0;max-width:1300px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+<div class="page">
+<nav>
+  <div class="logo">Secure<span>Infer</span></div>
+  <div class="nav-links">
+    <a href="#specs">Specs</a>
+    <a href="#why">Why Local</a>
+    <a href="#models">Models</a>
+    <a href="#setup">Setup</a>
+    <a href="#buy" class="btn-buy-nav">Order — $2,999</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-ovp">Built in Canada</div>
+    <h1>AI that lives in <em>your</em> house.</h1>
+    <p class="hero-sub">A complete local LLM inference system, pre-configured and ready to run. Your conversations stay yours. No cloud. No limits. No compromises.</p>
+    <div class="hero-price">
+      <span class="price-amt">$2,999</span>
+      <span class="price-cur">CAD, shipped anywhere in Canada</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#buy" class="btn-p">Order Your Box</a>
+      <a href="#specs" class="btn-s">See What's Inside</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="box-visual">
+      <div class="box-top">SecureInfer Box — 2025</div>
+      <div class="box-icon">⬡</div>
+      <div class="box-bottom">
+        <div class="box-speed">100+</div>
+        <div class="box-unit">tokens / second</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="specs">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="specs">
+    <div class="spec"><div class="spec-lbl">Graphics</div><div class="spec-val">2x RTX 5060 Ti</div><div class="spec-det">Factory overclocked</div></div>
+    <div class="spec"><div class="spec-lbl">Processor</div><div class="spec-val">AMD AM5</div><div class="spec-det">Latest gen Ryzen</div></div>
+    <div class="spec"><div class="spec-lbl">Memory</div><div class="spec-val">16GB DDR5</div><div class="spec-det">High-speed RAM</div></div>
+    <div class="spec"><div class="spec-lbl">Storage</div><div class="spec-val">NVMe SSD</div><div class="spec-det">Instant model loading</div></div>
+    <div class="spec"><div class="spec-lbl">Throughput</div><div class="spec-val">100+ tok/s</div><div class="spec-det">NVFP4 quantization</div></div>
+    <div class="spec"><div class="spec-lbl">Delivery</div><div class="spec-val">Canada-wide</div><div class="spec-det">Free shipping</div></div>
+  </div>
+</section>
+
+<div class="pullquote-wrap">
+  <blockquote class="pullquote">"The best AI is the one <span>you control</span> — running on hardware you own, in a room you lock."</blockquote>
+</div>
+
+<section id="why">
+  <div class="why-header">
+    <div>
+      <div class="sec-label">The Case for Local</div>
+      <h2>Why bother<br>going local?</h2>
+    </div>
+    <div class="sec-desc" style="margin-bottom:0">Cloud AI is convenient. Until it isn't. Here's what changes when you own the hardware that runs your models.</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">01</div><h3>Nothing Leaves Your Box</h3><p>Your prompts, your responses, your data — none of it touches a server you don't own. True privacy, not a policy document.</p></div>
+    <div class="why-card"><div class="why-num">02</div><h3>Unlimited Tokens</h3><p>No rate limits. No usage caps. No surprise invoices. Run as many tokens as the hardware can handle, every hour of every day.</p></div>
+    <div class="why-card"><div class="why-num">03</div><h3>No One Decides For You</h3><p>Run uncensored models. No corporate guardrails. What you can ask is up to you, not a terms of service written by a committee.</p></div>
+    <div class="why-card"><div class="why-num">04</div><h3>Faster Than You Think</h3><p>100+ tokens per second, zero network latency. Local inference on dual 5060 Tis beats most cloud APIs for models this size.</p></div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="models-wrap">
+    <div>
+      <div class="sec-label">Included Models</div>
+      <h2>Ships with state-of-the-art.</h2>
+      <p class="sec-desc">Four powerful models, all quantized to NVFP4 for maximum speed. New models get added automatically as they're vetted and verified.</p>
+    </div>
+    <div>
+      <div class="models-list">
+        <div class="model-item"><span class="model-name">Qwen 3 27B</span><div class="model-meta"><span class="model-param">27B params</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Qwen 3 35BA3B</span><div class="model-meta"><span class="model-param">35B activated, MoE</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Gemma 3 27B</span><div class="model-meta"><span class="model-param">27B params</span><span class="model-badge">NVFP4</span></div></div>
+        <div class="model-item"><span class="model-name">Gemma 3 27B Heretic</span><div class="model-meta"><span class="model-param">uncensored</span><span class="model-badge">NVFP4</span></div></div>
+      </div>
+      <div class="model-note" style="margin-top:1.5rem"><p><strong>Auto-updating.</strong> As new models are released, vetted, and verified, they become available on your box automatically. No manual updates needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="sec-label">Getting Started</div>
+  <h2>Five minutes to first token.</h2>
+  <p class="sec-desc">No Linux experience needed. No manual configuration. Just power, plug, play.</p>
+  <div class="setup-wrap">
+    <div class="setup-step"><div class="step-num">I</div><div class="step-content"><h4>Power On</h4><p>Connect power and ethernet. Press the button. The system bootstraps itself in under a minute.</p></div></div>
+    <div class="setup-step"><div class="step-num">II</div><div class="step-content"><h4>Chat Interface</h4><p>Open <code>chat.local</h4><p>Full Open WebUI experience. Chat, manage models, configure tools — all from your browser.</p></div></div>
+    <div class="setup-step"><div class="step-num">III</div><div class="step-content"><h4>API Access</h4><p>Hit <code>api.local</code> for an OpenAI-compatible endpoint. Drop it into any app that supports the OpenAI API.</p></div></div>
+    <div class="setup-step"><div class="step-num">IV</div><div class="step-content"><h4>Custom Domain</h4><p>Optional: set up Cloudflare tunnels for <code>chat.yourdomain.com</code> — access your AI from anywhere.</p></div></div>
+  </div>
+</section>
+
+<div class="banner" id="buy">
+  <h2>Ready to take control?</h2>
+  <p>One box. One price. Everything included. Ships anywhere in Canada.</p>
+  <div class="banner-price"><span class="price-amt">$2,999</span> <span class="price-cur">CAD</span></div>
+  <br>
+  <a href="#" class="btn-p">Order Now</a>
+</div>
+
+<footer>
+  <div class="footer-l">&copy; 2025 SecureInfer — Built in Canada</div>
+  <div class="footer-r">
+    <a href="#">Privacy</a>
+    <a href="#">FAQ</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+{
+  "scenarios": [
+    {
+      "id": 1,
+      "prompt": "Summarize this email: 'Team, Q3 migration deadline moved to Nov 15. Staging tests must pass by Nov 10. @Sarah update sprint board. @Mike handle DB schema changes. Sync Thursday 2pm.'",
+      "category": "summarization",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "The Q3 migration deadline moved to Nov 15. Staging tests need to pass by Nov 10. Sarah is updating the sprint board, Mike is handling database schema changes, and there is a sync meeting Thursday at 2pm."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "Key takeaways:\n\n- Q3 migration deadline advanced to November 15\n- All staging tests must be completed by November 10\n- Sarah: update sprint board\n- Mike: handle database schema changes\n- Team sync scheduled for Thursday at 2:00 PM"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a Python function that takes a list of strings and returns a dictionary counting occurrences of each unique first letter.",
+      "category": "coding",
+      "responses": [
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "def count_first_letters(strings: list[str]) -> dict[str, int]:\n    counts = {}\n    for s in strings:\n        if s:\n            first = s[0].lower()\n            counts[first] = counts.get(first, 0) + 1\n    return counts"
+        },
+        {
+          "model": "Gemma 4 31B",
+          "type": "local",
+          "text": "def count_first_letters(strings):\n    counts = {}\n    for s in strings:\n        if s:\n            first = s[0].lower()\n            if first in counts:\n                counts[first] += 1\n            else:\n                counts[first] = 1\n    return counts"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a short poem about a coffee shop on a rainy Tuesday.",
+      "category": "creative writing",
+      "responses": [
+        {
+          "model": "Gemma 4 31B",
+          "type": "local",
+          "text": "Steam rises slow in windows fogged with gray,\na Tuesday hum beneath the steady rain.\nThe espresso machine hisses out the day,\nwhile strangers warm their hands and forget their pain.\n\nA poets notebook, open, half-ignored,\nthe barista knows each regular by name."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "The bell above the door stays quiet now\njust rain against the glass, a steady drum.\nInside, the steam machines exhale their vow\nto keep the world from turning cold and numb.\n\nA half-finished latte, a cracked blue mug,\nsomeones sketchbook open to page three."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What is the difference between TCP and UDP? Explain like I am a junior developer.",
+      "category": "technical",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "TCP and UDP are two ways to send data over a network. TCP is like a certified letter - it makes sure every packet arrives in order and resends anything lost. That is why it is used for web pages, email, and file transfers. UDP is more like a postcard - it just sends data and does not check if it arrived. It is faster but unreliable, which is fine for video streaming or gaming where speed matters more than perfection."
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "Think of TCP and UDP as two different delivery services:\n\nTCP is like sending a package with tracking and signature confirmation. It guarantees delivery, re-sends lost packets, and ensures everything arrives in order. Use it for web browsing, email, and file transfers.\n\nUDP is like throwing a text message - fire and forget. No guarantees it will arrive, no re-sending. But it is blazing fast. Perfect for live video, gaming, and voice calls where a dropped frame matters less than lag."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "If a store has 30% off and you have a coupon for an additional 15% off the sale price, what is the total discount? Is it 45%?",
+      "category": "math",
+      "responses": [
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "No, it is not 45%. Discounts stack multiplicatively, not additively.\n\nAfter 30% off, you pay 70% of the original price. Then 15% off that means you pay 85% of the sale price.\n\n0.70 x 0.85 = 0.595\n\nSo you pay 59.5% of the original price, meaning the total discount is 40.5%."
+        },
+        {
+          "model": "Qwen 3 35BA3B",
+          "type": "local",
+          "text": "No, it is not 45%. Here is why:\n\nThe first discount takes 30% off, leaving you at 70% of the original price. The second discount takes 15% off that reduced price, not the original.\n\nSo: 0.70 x 0.85 = 0.595, meaning you pay 59.5% of the original price.\n\nThe total discount is 100% - 59.5% = 40.5%."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a professional email to my boss requesting remote work next week due to home renovation.",
+      "category": "writing",
+      "responses": [
+        {
+          "model": "Gemma 4 31B Heretic",
+          "type": "local",
+          "text": "Subject: Remote Work Request - Next Week\n\nHi [Name],\n\nI am writing to request permission to work remotely next week as we have scheduled home renovations taking place. I will be fully available during regular hours via email, Slack, and video calls, and this will not impact my deliverables.\n\nPlease let me know if this works for you.\n\nBest,\n[Your Name]"
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "Subject: Request to Work Remotely - Next Week\n\nHi [Name],\n\nI hope you are doing well. I am reaching out to ask if it would be possible for me to work remotely next week. We have some minor home renovations scheduled during that time, and working from home would help me manage things more smoothly.\n\nI want to assure you that my availability and productivity will not be affected - I will be online during all regular hours and available for any meetings as needed.\n\nPlease let me know if this is okay with you.\n\nThanks,\n[Your Name]"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Translate to French: The new ML model shows promising results, but we need more data to validate its performance on edge cases.",
+      "category": "translation",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "Le nouveau modele d'apprentissage automatique presente des resultats prometteurs, mais nous avons besoin de plus de donnees pour valider ses performances sur les cas limites."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "Le nouveau modele d'apprentissage automatique montre des resultats prometteurs, mais nous avons besoin de davantage de donnees pour valider ses performances sur les cas limites."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I have: chicken breast, rice, soy sauce, garlic, ginger, honey, sesame oil, broccoli. What can I make for dinner?",
+      "category": "recipe",
+      "responses": [
+        {
+          "model": "Gemma 4 31B",
+          "type": "local",
+          "text": "You can make a honey garlic sesame chicken with rice and broccoli:\n\n1. Slice chicken breast into strips\n2. Mix soy sauce, honey, minced garlic, grated ginger, and sesame oil for the glaze\n3. Pan-sear chicken until golden, about 4-5 minutes per side\n4. Pour the glaze over the chicken and let it caramelize\n5. Steam or stir-fry the broccoli\n6. Serve over rice with the glazed chicken and broccoli on top"
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "You have everything for a honey-garlic sesame chicken stir-fry:\n\n1. Cut chicken into bite-sized pieces, season with salt and pepper\n2. Whisk together 3 tbsp soy sauce, 2 tbsp honey, 2 cloves minced garlic, 1 tsp grated ginger, and 1 tbsp sesame oil\n3. Cook chicken in a hot pan until golden (5-6 min)\n4. Add broccoli and stir-fry for 2-3 minutes\n5. Pour the sauce over everything and toss until glazed\n6. Serve over steamed rice\n\nTotal time: about 20 minutes."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Explain the concept of opportunity cost with a real-world example.",
+      "category": "reasoning",
+      "responses": [
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "Opportunity cost is the value of the next best alternative you give up when making a decision. It is not just about money - it is about whatever you are trading off.\n\nExample: You have a free Saturday and some savings. You could go to a concert or use the time to study for a certification exam that could lead to a higher-paying job. If you choose the concert, the opportunity cost is not just the ticket price - it is the potential career advancement you delayed by not studying."
+        },
+        {
+          "model": "Qwen 3 35BA3B",
+          "type": "local",
+          "text": "Opportunity cost is what you give up when you choose one option over another. It is the value of the best alternative you did not pick.\n\nExample: Say you spend 3 hours watching a new series instead of taking an online course that could help you get promoted. The opportunity cost of those 3 hours is not just the time - it is the potential promotion and raise you might have gotten from the course. Every choice has a hidden cost."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Debug this SQL: find customers who have not ordered in 90 days. SELECT * FROM customers WHERE last_order_date < DATE_SUB(NOW(), INTERVAL 90 DAY);",
+      "category": "coding",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "Two issues:\n\n1. Customers who never ordered have NULL for last_order_date, and NULL < any_date evaluates to NULL (not true), so they will not be included.\n2. Does not exclude deactivated customers.\n\nFixed: SELECT * FROM customers WHERE status = 'active' AND (last_order_date IS NULL OR last_order_date < DATE_SUB(NOW(), INTERVAL 90 DAY));"
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "There is a subtle bug. The query misses customers who have never placed an order, because last_order_date would be NULL, and NULL < any_date evaluates to NULL (not TRUE), so those rows get filtered out.\n\nFix:\n\nSELECT * FROM customers\nWHERE status = 'active'\n  AND (last_order_date IS NULL\n       OR last_order_date < DATE_SUB(NOW(), INTERVAL 90 DAY));\n\nThis catches both never-ordered customers and those whose last order was over 90 days ago."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Suggest names for a project combining IoT sensors with predictive maintenance for manufacturing.",
+      "category": "brainstorming",
+      "responses": [
+        {
+          "model": "Gemma 4 31B Heretic",
+          "type": "local",
+          "text": "Here are some options:\n\nDescriptive: PredictMaint, SensorGuard, MaintAI, EquipWatch\n\nEvocative: Foresight, Sentinel, Prescient, Oracle, Aegis\n\nCompound: MachinaMind, SensorPulse, IronSight, GearGuard\n\nLatin roots: Prognos (prognosis), Praeventio (prevention), Anticipa\n\nI would go with something short like Foresight or Prescient for the product name, and use a more descriptive name internally for code repos."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "Here are a few directions:\n\nDirect and clear: PredictiveEdge, MaintSense, EquipmentIQ, SensorMaint\n\nShort and brandable: Presage, Vigil, Proactive, Sentinl\n\nTechnical: IoTPredict, MachLearn, DeepMaint, NeuroSensor\n\nMetaphorical: Oracle, Harbinger, Watchtower, Lighthouse\n\nI would lean toward Presage or Vigil for the brand - short, memorable, and hints at foresight without being too literal."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Rewrite to be more concise: Due to the fact that we have experienced a significant increase in the number of customer inquiries over the past several weeks, it has become necessary to implement additional staffing measures.",
+      "category": "writing",
+      "responses": [
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "We have seen a significant increase in customer inquiries over the past few weeks and need to add staff."
+        },
+        {
+          "model": "Gemma 4 31B",
+          "type": "local",
+          "text": "Customer inquiries have increased significantly over the past few weeks, so we need to hire more staff."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Train A leaves at 60 mph. Train B leaves 200 miles away at 40 mph toward A, but 30 minutes later. When and where do they meet?",
+      "category": "math",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "Train A has a 30-minute head start, so it travels 30 miles before Train B leaves. That leaves 170 miles between them.\n\nThey are closing at 60 + 40 = 100 mph. So they meet 170/100 = 1.7 hours (1h 42min) after Train B departs.\n\nFrom station A: Train A traveled 30 + (60 x 1.7) = 132 miles.\n\nThey meet 132 miles from station A, 2h 12min after Train A departs."
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "Let us break this down:\n\nTrain A gets a 30-minute head start, covering 30 miles (60 mph x 0.5h). Remaining distance: 170 miles.\n\nCombined closing speed: 60 + 40 = 100 mph.\nTime until meeting: 170 / 100 = 1.7 hours = 1 hour 42 minutes after Train B leaves.\n\nDistance from A: 30 + (60 x 1.7) = 132 miles.\n\nAnswer: They meet 132 miles from station A, 2 hours 12 minutes after Train A departs."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "What are the pros and cons of microservices versus a monolith for a startups first product?",
+      "category": "technical",
+      "responses": [
+        {
+          "model": "Qwen 3 35BA3B",
+          "type": "local",
+          "text": "For a startup first product, a monolith is usually the better choice.\n\nMonolith pros: simpler to develop and deploy, easier debugging, no network latency between services, single codebase.\n\nMonolith cons: can become hard to maintain as it grows, harder to scale individual components.\n\nMicroservices pros: independent scaling, tech flexibility per service, team autonomy.\n\nMicroservices cons: massive operational overhead, distributed debugging is hard, network failures between services.\n\nBottom line: start with a monolith, split into services when you have actual scale problems."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "For most startups, a monolith is the right starting point. Here is why:\n\nMonolith advantages: faster to build initially, simpler deployment (one artifact), easier to debug (single call stack), no distributed system complexity.\n\nMonolith disadvantages: becomes unwieldy at scale, hard to scale individual hot paths, teams step on each other.\n\nMicroservices advantages: independent scaling per service, technology diversity, team isolation, fault containment.\n\nMicroservices disadvantages: operational complexity is real (monitoring, service discovery, networking), debugging across services is painful, latency between every call.\n\nRule of thumb: start monolithic, extract services when specific parts need independent scaling or team ownership."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "What would you tell someone who thinks AI will replace all programmers?",
+      "category": "reasoning",
+      "responses": [
+        {
+          "model": "Gemma 4 31B",
+          "type": "local",
+          "text": "AI is a tool, not a replacement. It is great at generating boilerplate, suggesting patterns, and catching obvious bugs. But software engineering is mostly about understanding requirements, making trade-offs, and designing systems that work reliably at scale. AI cannot ask clarifying questions about ambiguous requirements, negotiate priorities with stakeholders, or take ownership of a system that affects real users. The programmers who thrive will be the ones who use AI as a productivity multiplier, not the ones who try to be replaced by it."
+        },
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "That is a common fear, but history suggests a different pattern. Every new tool in programming - compilers, databases, frameworks, IDEs - was predicted to make programmers obsolete. Instead, each one raised the floor of what was possible and let programmers tackle harder problems.\n\nAI coding tools are incredibly productive for routine tasks: generating boilerplate, writing tests, refactoring. But the hard parts of software engineering remain human: understanding ambiguous requirements, architecting systems for longevity, balancing trade-offs between speed and quality, and communicating with non-technical stakeholders.\n\nThe programmers who thrive will be the ones who learn to use AI as a force multiplier."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Write a bash one-liner that finds the top 10 largest files in the current directory tree.",
+      "category": "coding",
+      "responses": [
+        {
+          "model": "Qwen 3 27B",
+          "type": "local",
+          "text": "find . -type f -exec du -h {} + | sort -rh | head -n 10"
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "find . -type f -printf \"%s %p\n\" | sort -rn | head -10 | while read size file; do echo \" $file\"; done\n\nAlternatively, simpler but less precise:\n\nfind . -type f -exec du -h {} + | sort -rh | head -10"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Give me a 30-minute home workout routine, no equipment needed.",
+      "category": "fitness",
+      "responses": [
+        {
+          "model": "Gemma 4 31B Heretic",
+          "type": "local",
+          "text": "30-minute no-equipment workout:\n\nWarm up (5 min): jumping jacks, arm circles, high knees\n\nCircuit (repeat 3x, 45 sec work / 15 sec rest):\n1. Push-ups\n2. Bodyweight squats\n3. Mountain climbers\n4. Plank hold\n5. Lunges (alternating)\n6. Burpees\n\nRest 1 minute between circuits.\n\nCool down (5 min): hamstring stretch, quad stretch, child pose, deep breathing."
+        },
+        {
+          "model": "Opus 4.7",
+          "type": "cloud",
+          "text": "Here is a solid 30-minute routine:\n\nWarm-up (5 min): light jogging in place, arm circles, torso twists, leg swings\n\nMain circuit (20 min, 3 rounds):\n- Push-ups: 45 seconds\n- Squats: 45 seconds\n- Mountain climbers: 45 seconds\n- Rest: 30 seconds\n- Plank: 45 seconds\n- Alternating lunges: 45 seconds\n- Burpees: 45 seconds\n- Rest: 60 seconds between rounds\n\nCool-down (5 min): stretch major muscle groups, focus on breathing."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Why does salt melt ice on roads in winter?",
+      "category": "science",
+      "responses": [
+        {
+          "model": "ChatGPT 5.5",
+          "type": "cloud",
+          "text": "Salt melts ice through a process called freezing point depression. When salt dissolves in the thin layer of water on the ice surface, it disrupts the ability of water molecules to form solid ice crystals. Pure water freezes at 0C, but saltwater needs to be much colder to freeze - around -21C for a saturated solution.\n\nSo at typical winter temperatures (say -5C to 0C), the salt prevents water from refreezing, which keeps roads clearer. The trade-off is that salt can corrode cars and damage concrete over time."
+        },
+        {
+          "model": "Qwen 3 35BA3B",
+          "type": "local",
+          "text": "Salt works by lowering the freezing point of water. This is called freezing point depression. When salt dissolves in water on the ice surface, the salt ions get in the way of water molecules trying to form a solid crystal structure. Pure water freezes at 0C, but saltwater can stay liquid down to around -21C.\n\nSo at temperatures above about -10C, salt effectively prevents ice from forming or melts existing ice. Below that, salt becomes less effective and other de-icers or sand are used instead."
+        }
+      ]
+    }
+  ]
+}
