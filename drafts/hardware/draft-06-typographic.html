@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Draft 6 - Typographic</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding:6rem 4rem}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.page{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+.sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:4rem;line-height:1.7;font-weight:300}
+.specs-list{max-width:700px}
+.spec-line{padding:1.8rem 0;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:2rem}
+.spec-line:first-child{border-top:2px solid var(--dark);padding-top:2.5rem}
+.spec-line:last-child{border-bottom:none}
+.spec-label{font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;min-width:120px;flex-shrink:0}
+.spec-value{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--dark);letter-spacing:-1.5px;line-height:1}
+.spec-value.accent{color:var(--accent)}
+.spec-detail{font-size:0.9rem;color:var(--muted);margin-left:auto;font-weight:300;text-align:right}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="specs-list">
+    <div class="spec-line">
+      <div class="spec-label">Graphics</div>
+      <div class="spec-value">2x RTX 5060 Ti</div>
+      <div class="spec-detail">Factory overclocked</div>
+    </div>
+    <div class="spec-line">
+      <div class="spec-label">Processor</div>
+      <div class="spec-value">AMD AM5</div>
+      <div class="spec-detail">Latest gen Ryzen</div>
+    </div>
+    <div class="spec-line">
+      <div class="spec-label">Memory</div>
+      <div class="spec-value">16GB DDR5</div>
+      <div class="spec-detail">High-speed RAM</div>
+    </div>
+    <div class="spec-line">
+      <div class="spec-label">Storage</div>
+      <div class="spec-value">NVMe SSD</div>
+      <div class="spec-detail">Instant model loading</div>
+    </div>
+    <div class="spec-line">
+      <div class="spec-label">Throughput</div>
+      <div class="spec-value accent">100+ tok/s</div>
+      <div class="spec-detail">NVFP4 quantization</div>
+    </div>
+    <div class="spec-line">
+      <div class="spec-label">Delivery</div>
+      <div class="spec-value">Canada-wide</div>
+      <div class="spec-detail">Free shipping, $2,999 CAD</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

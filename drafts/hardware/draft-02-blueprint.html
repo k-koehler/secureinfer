@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Draft 2 - Blueprint</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding:6rem 4rem}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.page{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+.sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:3rem;line-height:1.7;font-weight:300}
+.blueprint{position:relative;border:2px solid var(--dark);padding:3rem;min-height:500px;background:var(--white)}
+.blueprint-title{position:absolute;top:1.5rem;right:2rem;font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.blueprint-rev{position:absolute;bottom:1.5rem;right:2rem;font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.blueprint-grid-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(0,0,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.03) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.spec-callout{position:absolute}
+.spec-callout-anchor{width:10px;height:10px;border:2px solid var(--dark);position:relative}
+.spec-callout-anchor::after{content:attr(data-num);position:absolute;top:-8px;left:8px;font-size:0.6rem;font-weight:700;color:var(--dark)}
+.spec-callout-content{background:var(--cream);border:1px solid var(--border);padding:1.2rem 1.5rem;min-width:180px}
+.spec-callout-num{font-size:0.55rem;color:var(--accent);font-weight:700;letter-spacing:1px;margin-bottom:0.3rem}
+.spec-callout-value{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--dark);letter-spacing:-0.3px}
+.spec-callout-detail{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+.c1{top:8%;left:5%}.c1 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c2{top:8%;left:35%}.c2 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c3{top:8%;left:65%}.c3 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c4{top:42%;left:10%}.c4 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c5{top:42%;left:50%}.c5 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c6{top:75%;left:20%}.c6 .spec-callout-content{margin-left:15px;margin-top:5px}
+.c7{top:75%;left:60%}.c7 .spec-callout-content{margin-left:15px;margin-top:5px}
+.blueprint-device{position:absolute;top:30%;left:30%;width:40%;height:40%;border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center}
+.blueprint-device-label{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="blueprint">
+    <div class="blueprint-grid-overlay"></div>
+    <div class="blueprint-title">SecureInfer Box - Schematic 2025</div>
+    <div class="blueprint-rev">Rev A</div>
+    <div class="blueprint-device"><div class="blueprint-device-label">SecureInfer Box</div></div>
+    <div class="spec-callout c1"><div class="spec-callout-anchor" data-num="1"></div><div class="spec-callout-content"><div class="spec-callout-num">01 - GPU</div><div class="spec-callout-value">2x RTX 5060 Ti</div><div class="spec-callout-detail">Factory overclocked</div></div></div>
+    <div class="spec-callout c2"><div class="spec-callout-anchor" data-num="2"></div><div class="spec-callout-content"><div class="spec-callout-num">02 - CPU</div><div class="spec-callout-value">AMD AM5</div><div class="spec-callout-detail">Latest gen Ryzen</div></div></div>
+    <div class="spec-callout c3"><div class="spec-callout-anchor" data-num="3"></div><div class="spec-callout-content"><div class="spec-callout-num">03 - Memory</div><div class="spec-callout-value">16GB DDR5</div><div class="spec-callout-detail">High-speed RAM</div></div></div>
+    <div class="spec-callout c4"><div class="spec-callout-anchor" data-num="4"></div><div class="spec-callout-content"><div class="spec-callout-num">04 - Storage</div><div class="spec-callout-value">NVMe SSD</div><div class="spec-callout-detail">Instant model loading</div></div></div>
+    <div class="spec-callout c5"><div class="spec-callout-anchor" data-num="5"></div><div class="spec-callout-content"><div class="spec-callout-num">05 - Throughput</div><div class="spec-callout-value">100+ tok/s</div><div class="spec-callout-detail">NVFP4 quantization</div></div></div>
+    <div class="spec-callout c6"><div class="spec-callout-anchor" data-num="6"></div><div class="spec-callout-content"><div class="spec-callout-num">06 - Delivery</div><div class="spec-callout-value">Canada-wide</div><div class="spec-callout-detail">Free shipping</div></div></div>
+    <div class="spec-callout c7"><div class="spec-callout-anchor" data-num="7"></div><div class="spec-callout-content"><div class="spec-callout-num">07 - Price</div><div class="spec-callout-value">,999 CAD</div><div class="spec-callout-detail">Everything included</div></div></div>
+  </div>
+</div>
+</body>
+</html>

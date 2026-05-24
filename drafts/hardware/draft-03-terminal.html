@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Draft 3 - Terminal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding:6rem 4rem}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.page{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+.sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:3rem;line-height:1.7;font-weight:300}
+.terminal{background:var(--dark);padding:0;overflow:hidden;max-width:850px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.terminal-bar{display:flex;align-items:center;gap:0.5rem;padding:1rem 1.5rem;background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.08)}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-dot.r{background:#ff5f57}.terminal-dot.y{background:#ffbd2e}.terminal-dot.g{background:#28c840}
+.terminal-title{margin-left:1rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:rgba(255,255,255,0.3)}
+.terminal-body{padding:2rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;line-height:2;overflow-x:auto}
+.terminal-body .prompt{color:var(--accent)}.terminal-body .cmd{color:#fff}
+.terminal-body .key{color:#4a9e6e}.terminal-body .val{color:#e8d5b7}
+.terminal-body .section{color:rgba(255,255,255,0.4);border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.5rem;margin:1rem 0 0.5rem;display:block}
+.terminal-body .section:first-child{margin-top:0}.terminal-body .blank{height:0.5rem}
+.terminal-body .highlight{color:#fff;font-weight:600}.terminal-body .accent-val{color:var(--accent);font-weight:600}
+.terminal-body .cursor{display:inline-block;width:8px;height:16px;background:var(--accent);animation:blink 1s infinite;vertical-align:text-bottom}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="terminal-dot r"></div><div class="terminal-dot y"></div><div class="terminal-dot g"></div>
+      <span class="terminal-title">secureinfer@box: ~</span>
+    </div>
+    <div class="terminal-body">
+      <span class="prompt">secureinfer@box</span>:<span class="cmd">~</span>$ <span class="cmd">secureinfer --show-specs</span>
+      <span class="blank"></span>
+      <span class="section">== SYSTEM OVERVIEW ==</span>
+      <span class="key">device</span>    <span class="val">SecureInfer Box 2025</span><br>
+      <span class="key">status</span>    <span class="val highlight">Ready</span><br>
+      <span class="key">location</span>  <span class="val">On-premises</span>
+      <span class="blank"></span>
+      <span class="section">== COMPUTE ==</span>
+      <span class="key">gpu</span>       <span class="val highlight">2x NVIDIA RTX 5060 Ti</span><br>
+      <span class="key">gpu clock</span> <span class="val">Factory overclocked</span><br>
+      <span class="key">cpu</span>       <span class="val">AMD AM5 Ryzen</span><br>
+      <span class="key">ram</span>       <span class="val">16GB DDR5</span>
+      <span class="blank"></span>
+      <span class="section">== STORAGE ==</span>
+      <span class="key">drive</span>     <span class="val">NVMe SSD</span><br>
+      <span class="key">models</span>    <span class="val">4 pre-loaded</span>
+      <span class="blank"></span>
+      <span class="section">== PERFORMANCE ==</span>
+      <span class="key">throughput</span><span class="val accent-val">100+ tokens/sec</span><br>
+      <span class="key">quant</span>     <span class="val">NVFP4</span><br>
+      <span class="key">latency</span>   <span class="val">0ms (local)</span>
+      <span class="blank"></span>
+      <span class="section">== DELIVERY ==</span>
+      <span class="key">shipping</span>  <span class="val">Canada-wide, free</span><br>
+      <span class="key">price</span>     <span class="val highlight">$2,999 CAD</span>
+      <span class="blank"></span>
+      <span class="prompt">secureinfer@box</span>:<span class="cmd">~</span>$ <span class="cursor"></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Draft 4 - Vertical Cards</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding:6rem 4rem}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.page{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+.sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:3rem;line-height:1.7;font-weight:300}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.card{padding:3rem 2.5rem;background:var(--white);border-right:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;position:relative;overflow:hidden}
+.card:nth-child(3n){border-right:none}
+.card:nth-child(n+4){border-bottom:none}
+.card-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--accent);opacity:0.08;line-height:1;position:absolute;top:1rem;right:1.5rem}
+.card-label{font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:1rem}
+.card-value{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--dark);letter-spacing:-1px;line-height:1.15}
+.card-value.accent{color:var(--accent)}
+.card-detail{font-size:0.85rem;color:var(--muted);margin-top:0.5rem;font-weight:300}
+.card.dark{background:var(--dark)}
+.card.dark .card-label{color:rgba(255,255,255,0.35)}
+.card.dark .card-value{color:#fff}
+.card.dark .card-detail{color:rgba(255,255,255,0.45)}
+.card.dark .card-num{color:var(--accent);opacity:0.15}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">01</div>
+      <div>
+        <div class="card-label">Graphics</div>
+        <div class="card-value">2x RTX<br>5060 Ti</div>
+        <div class="card-detail">Factory overclocked</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <div>
+        <div class="card-label">Processor</div>
+        <div class="card-value">AMD AM5</div>
+        <div class="card-detail">Latest gen Ryzen</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <div>
+        <div class="card-label">Memory</div>
+        <div class="card-value">16GB DDR5</div>
+        <div class="card-detail">High-speed RAM</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <div>
+        <div class="card-label">Storage</div>
+        <div class="card-value">NVMe SSD</div>
+        <div class="card-detail">Instant model loading</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <div>
+        <div class="card-label">Throughput</div>
+        <div class="card-value accent">100+ tok/s</div>
+        <div class="card-detail">NVFP4 quantization</div>
+      </div>
+    </div>
+    <div class="card dark">
+      <div class="card-num">06</div>
+      <div>
+        <div class="card-label">Delivery</div>
+        <div class="card-value">Canada-wide</div>
+        <div class="card-detail">Free shipping - $2,999 CAD</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -27,13 +27,18 @@ h1 em{font-style:italic;color:var(--accent)}
 .btn-s{color:var(--text);padding:1rem 2.5rem;border:1.5px solid var(--border);font-size:0.95rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-block}
 .btn-s:hover{border-color:var(--dark)}
 .hero-right{display:flex;align-items:center;justify-content:center}
-.box-visual{width:100%;max-width:420px;aspect-ratio:4/5;background:var(--white);border:1px solid var(--border);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.box-visual::before{content:'';position:absolute;top:-12px;right:-12px;width:100%;height:100%;border:1px solid var(--border);z-index:-1}
-.box-top{font-family:'Playfair Display',serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.box-icon{font-size:5rem;text-align:center;opacity:0.15}
-.box-bottom{text-align:right}
-.box-bottom .box-speed{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--dark);line-height:1}
-.box-bottom .box-unit{font-size:0.85rem;color:var(--muted)}
+.metrics-stack{width:100%;max-width:400px;display:flex;flex-direction:column;gap:0}
+.metric-block{padding:2.5rem 2.5rem;border:1px solid var(--border);background:var(--white);position:relative}
+.metric-block:first-child{border-bottom:none}
+.metric-block:not(:first-child){margin-top:-1px}
+.metric-block-label{font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:0.5rem}
+.metric-block-value{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--dark);line-height:1;letter-spacing:-1.5px}
+.metric-block-value.accent{color:var(--accent)}
+.metric-block-detail{font-size:0.85rem;color:var(--muted);margin-top:0.3rem;font-weight:300}
+.metric-block.highlight{background:var(--dark);border-color:var(--dark)}
+.metric-block.highlight .metric-block-label{color:rgba(255,255,255,0.4)}
+.metric-block.highlight .metric-block-value{color:#fff}
+.metric-block.highlight .metric-block-detail{color:rgba(255,255,255,0.5)}
 section{padding:6rem 4rem;max-width:1300px;margin:0 auto;position:relative;z-index:1}
 .sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
 h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specs Draft 5 - Manifest</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding:6rem 4rem}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.page{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.sec-label{font-size:0.7rem;color:var(--accent);margin-bottom:1.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-1.5px;line-height:1.05}
+.sec-desc{color:var(--muted);font-size:1.1rem;max-width:550px;margin-bottom:3rem;line-height:1.7;font-weight:300}
+.manifest{max-width:700px;border:1px solid var(--border);background:var(--white)}
+.manifest-header{padding:2rem 2.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline}
+.manifest-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--dark)}
+.manifest-subtitle{font-size:0.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:0.2rem}
+.manifest-ref{font-size:0.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.manifest-item{display:flex;align-items:baseline;padding:1.2rem 2.5rem;border-bottom:1px solid var(--border);gap:1.5rem}
+.manifest-item:last-child{border-bottom:none}
+.manifest-check{width:18px;height:18px;border:1.5px solid var(--dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem;color:var(--dark);margin-top:0.2rem}
+.manifest-qty{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--dark);min-width:30px}
+.manifest-name{font-size:0.95rem;color:var(--text);flex:1}
+.manifest-name strong{color:var(--dark);font-weight:600}
+.manifest-detail{font-size:0.8rem;color:var(--muted)}
+.manifest-footer{padding:1.5rem 2.5rem;background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.manifest-footer-label{font-size:0.6rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px}
+.manifest-footer-value{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sec-label">Hardware Specifications</div>
+  <h2>Engineered for<br>inference, nothing else.</h2>
+  <p class="sec-desc">Every component chosen for one purpose: running large language models fast, locally, on your network.</p>
+  <div class="manifest">
+    <div class="manifest-header">
+      <div>
+        <div class="manifest-title">Packing Manifest</div>
+        <div class="manifest-subtitle">SecureInfer Box - 2025</div>
+      </div>
+      <div class="manifest-ref">REF: SI-2025-A</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">x2</div>
+      <div class="manifest-name"><strong>NVIDIA RTX 5060 Ti</strong></div>
+      <div class="manifest-detail">Factory overclocked</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">x1</div>
+      <div class="manifest-name"><strong>AMD AM5 Ryzen</strong></div>
+      <div class="manifest-detail">Latest gen processor</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">x1</div>
+      <div class="manifest-name"><strong>16GB DDR5 RAM</strong></div>
+      <div class="manifest-detail">High-speed memory</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">x1</div>
+      <div class="manifest-name"><strong>NVMe SSD</strong></div>
+      <div class="manifest-detail">Instant model loading</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">x4</div>
+      <div class="manifest-name"><strong>Pre-loaded models</strong></div>
+      <div class="manifest-detail">NVFP4 quantized</div>
+    </div>
+    <div class="manifest-item">
+      <div class="manifest-check">&#10003;</div>
+      <div class="manifest-qty">--</div>
+      <div class="manifest-name"><strong>100+ tokens/sec</strong></div>
+      <div class="manifest-detail">Zero latency, local</div>
+    </div>
+    <div class="manifest-footer">
+      <div>
+        <div class="manifest-footer-label">Delivery</div>
+        <div style="font-size:0.9rem;color:rgba(255,255,255,0.7)">Canada-wide, free shipping</div>
+      </div>
+      <div style="text-align:right">
+        <div class="manifest-footer-label">Total</div>
+        <div class="manifest-footer-value">$2,999</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

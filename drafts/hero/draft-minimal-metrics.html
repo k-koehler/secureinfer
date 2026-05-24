@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Draft 3 - Minimal Metrics</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f7f3ec;--white:#fffdf8;--dark:#111;--text:#2a2a2a;--muted:#8a8578;--accent:#c44011;--accent-light:#fdf0e8;--border:#ddd6c8;--grid:rgba(0,0,0,0.04)}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:10rem 4rem 4rem;max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.hero-left{max-width:600px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,7vw,6rem);font-weight:900;line-height:0.98;margin-bottom:2rem;color:var(--dark);letter-spacing:-2px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.15rem;color:var(--muted);max-width:460px;margin-bottom:2.5rem;line-height:1.7;font-weight:300}
+.hero-price{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:2rem}
+.price-amt{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--dark);letter-spacing:-1px}
+.price-cur{font-size:1rem;color:var(--muted);font-weight:500}
+.hero-cta{display:flex;gap:1rem;align-items:center}
+.btn-p{background:var(--accent);color:#fff;padding:1rem 2.5rem;font-size:0.95rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-block}
+.btn-p:hover{background:#a3350e;transform:translateY(-1px)}
+.btn-s{color:var(--text);padding:1rem 2.5rem;border:1.5px solid var(--border);font-size:0.95rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-s:hover{border-color:var(--dark)}
+.hero-right{display:flex;align-items:center;justify-content:center}
+
+.metrics-stack{width:100%;max-width:400px;display:flex;flex-direction:column;gap:0}
+.metric-block{padding:2.5rem 2.5rem;border:1px solid var(--border);background:var(--white);position:relative}
+.metric-block:first-child{border-bottom:none}
+.metric-block:not(:first-child){margin-top:-1px}
+.metric-block-label{font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:0.5rem}
+.metric-block-value{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--dark);line-height:1;letter-spacing:-1.5px}
+.metric-block-value.accent{color:var(--accent)}
+.metric-block-detail{font-size:0.85rem;color:var(--muted);margin-top:0.3rem;font-weight:300}
+.metric-block.highlight{background:var(--dark);border-color:var(--dark)}
+.metric-block.highlight .metric-block-label{color:rgba(255,255,255,0.4)}
+.metric-block.highlight .metric-block-value{color:#fff}
+.metric-block.highlight .metric-block-detail{color:rgba(255,255,255,0.5)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-left">
+    <h1>AI that runs locally <em>for you</em>.</h1>
+    <p class="hero-sub">A complete local LLM inference system, pre-configured and ready to run. Your conversations stay yours. No cloud. No limits. No compromises.</p>
+    <div class="hero-price">
+      <span class="price-amt">$2,999</span>
+      <span class="price-cur">CAD, shipped anywhere in Canada</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#" class="btn-p">Join Waitlist</a>
+      <a href="#" class="btn-s">See What is Inside</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="metrics-stack">
+      <div class="metric-block">
+        <div class="metric-block-label">Throughput</div>
+        <div class="metric-block-value accent">100+ <span style="font-size:1.2rem;font-weight:400;color:var(--muted)">tok/s</span></div>
+        <div class="metric-block-detail">NVFP4 quantization, zero latency</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-block-label">GPU Power</div>
+        <div class="metric-block-value">2x 5060 Ti</div>
+        <div class="metric-block-detail">Factory overclocked for inference</div>
+      </div>
+      <div class="metric-block highlight">
+        <div class="metric-block-label">What You Get</div>
+        <div class="metric-block-value" style="font-size:1.8rem">One box. One price.</div>
+        <div class="metric-block-detail">4 models included. Auto-updating. Ships anywhere in Canada.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
